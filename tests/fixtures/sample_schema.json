@@ -1,0 +1,205 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "id",
+      "type": "integer",
+      "nullable": false,
+      "metadata": { "gen": { "min": 1, "max": 999999 } }
+    },
+    {
+      "name": "long_id",
+      "type": "long",
+      "nullable": false,
+      "metadata": { "gen": { "min": 1000000000, "max": 9999999999 } }
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "nullable": true,
+      "metadata": { "gen": { "values": ["active", "inactive", "pending"], "nullChance": 0.1 } }
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "nullable": false,
+      "metadata": { "gen": { "minLength": 4, "maxLength": 12 } }
+    },
+    {
+      "name": "score",
+      "type": "double",
+      "nullable": false,
+      "metadata": { "gen": { "min": 0.0, "max": 1.0 } }
+    },
+    {
+      "name": "ratio",
+      "type": "float",
+      "nullable": true,
+      "metadata": { "gen": { "min": -10.0, "max": 10.0, "nullChance": 0.05 } }
+    },
+    {
+      "name": "amount",
+      "type": "decimal(10,2)",
+      "nullable": false,
+      "metadata": { "gen": { "min": "0.00", "max": "9999.99" } }
+    },
+    {
+      "name": "is_active",
+      "type": "boolean",
+      "nullable": false,
+      "metadata": {}
+    },
+    {
+      "name": "created_date",
+      "type": "date",
+      "nullable": false,
+      "metadata": { "gen": { "min": "2020-01-01", "max": "2026-12-31" } }
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp",
+      "nullable": true,
+      "metadata": { "gen": { "min": "2020-01-01T00:00:00", "max": "2026-12-31T23:59:59", "nullChance": 0.15 } }
+    },
+    {
+      "name": "payload",
+      "type": "binary",
+      "nullable": true,
+      "metadata": { "gen": { "minLength": 8, "maxLength": 32, "nullChance": 0.2 } }
+    },
+    {
+      "name": "tags",
+      "type": {
+        "type": "array",
+        "elementType": "string",
+        "containsNull": false
+      },
+      "nullable": false,
+      "metadata": {
+        "gen": {
+          "minItems": 1,
+          "maxItems": 4,
+          "elementGen": { "values": ["alpha", "beta", "gamma", "delta", "epsilon"] }
+        }
+      }
+    },
+    {
+      "name": "scores",
+      "type": {
+        "type": "array",
+        "elementType": "double",
+        "containsNull": false
+      },
+      "nullable": false,
+      "metadata": {
+        "gen": {
+          "minItems": 2,
+          "maxItems": 5,
+          "elementGen": { "min": 0.0, "max": 100.0 }
+        }
+      }
+    },
+    {
+      "name": "properties",
+      "type": {
+        "type": "map",
+        "keyType": "string",
+        "valueType": "string",
+        "valueContainsNull": false
+      },
+      "nullable": false,
+      "metadata": {
+        "gen": {
+          "minItems": 1,
+          "maxItems": 3,
+          "keyGen":   { "values": ["color", "size", "weight", "length", "width"] },
+          "valueGen": { "minLength": 3, "maxLength": 10 }
+        }
+      }
+    },
+    {
+      "name": "address",
+      "type": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "street",
+            "type": "string",
+            "nullable": false,
+            "metadata": { "gen": { "minLength": 10, "maxLength": 30 } }
+          },
+          {
+            "name": "city",
+            "type": "string",
+            "nullable": false,
+            "metadata": { "gen": { "values": ["New York", "London", "Tokyo", "Sydney", "Berlin"] } }
+          },
+          {
+            "name": "zip",
+            "type": "string",
+            "nullable": false,
+            "metadata": { "gen": { "minLength": 5, "maxLength": 5 } }
+          },
+          {
+            "name": "geo",
+            "type": {
+              "type": "struct",
+              "fields": [
+                {
+                  "name": "lat",
+                  "type": "double",
+                  "nullable": false,
+                  "metadata": { "gen": { "min": -90.0, "max": 90.0 } }
+                },
+                {
+                  "name": "lon",
+                  "type": "double",
+                  "nullable": false,
+                  "metadata": { "gen": { "min": -180.0, "max": 180.0 } }
+                }
+              ]
+            },
+            "nullable": true,
+            "metadata": { "gen": { "nullChance": 0.2 } }
+          }
+        ]
+      },
+      "nullable": false,
+      "metadata": {}
+    },
+    {
+      "name": "events",
+      "type": {
+        "type": "array",
+        "elementType": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "event_type",
+              "type": "string",
+              "nullable": false,
+              "metadata": { "gen": { "values": ["click", "view", "purchase", "refund"] } }
+            },
+            {
+              "name": "ts",
+              "type": "timestamp",
+              "nullable": false,
+              "metadata": { "gen": { "min": "2024-01-01T00:00:00", "max": "2026-12-31T23:59:59" } }
+            },
+            {
+              "name": "value",
+              "type": "decimal(8,2)",
+              "nullable": true,
+              "metadata": { "gen": { "min": "0.00", "max": "999.99", "nullChance": 0.3 } }
+            }
+          ]
+        },
+        "containsNull": false
+      },
+      "nullable": false,
+      "metadata": {
+        "gen": { "minItems": 0, "maxItems": 3 }
+      }
+    }
+  ]
+}
